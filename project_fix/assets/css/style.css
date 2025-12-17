@@ -1,0 +1,127 @@
+/* =========================
+   RESET AMAN
+   ========================= */
+* {
+    box-sizing: border-box;
+}
+
+/* =========================
+   OVERLAY
+   ========================= */
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 40;
+}
+
+#overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* =========================
+   SIDEBAR (FIX TOTAL)
+   ========================= */
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: #ffffff;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    /* 🔥 KUNCI */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    z-index: 50;
+}
+
+#sidebar.show {
+    transform: translateX(0);
+}
+
+/* =========================
+   SIDEBAR INTERNAL
+   ========================= */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.close-btn {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-list li {
+    margin-bottom: 8px;
+}
+
+.menu-list li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #111827;
+    transition: background 0.2s;
+}
+
+.menu-list li a:hover {
+    background: #f3f4f6;
+}
+
+.menu-list li.active a {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+/* =========================
+   JANGAN PAKAI UNTUK SIDEBAR
+   ========================= */
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   PROGRESS CIRCLE
+   ========================= */
+.progress-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: conic-gradient(#22c55e var(--progress), #e5e7eb 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+.progress-circle::before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: white;
+}
